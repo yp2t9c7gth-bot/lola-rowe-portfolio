@@ -145,7 +145,6 @@
   gsap.set('.hero-portrait-frame img', { scale: 1.35 });
   gsap.set(['.hero-masthead', '.hero-sub'], { autoAlpha: 0, y: 20 });
   gsap.set('.hero-badge', { scale: 0, rotate: -90 });
-  gsap.set('.hero-polaroid .polaroid-inner', { autoAlpha: 0, y: 60, rotate: -14 });
   gsap.set('.nav', { autoAlpha: 0 });
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -167,7 +166,6 @@
     .to('.hero-portrait-frame img', { scale: 1, duration: 1.8 }, '<')
     .to(roweChars, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .07 }, '<.35')
     .to('.hero-badge', { scale: 1, rotate: 0, duration: 1.2, ease: 'back.out(1.6)' }, '<.4')
-    .to('.hero-polaroid .polaroid-inner', { autoAlpha: 1, y: 0, rotate: 0, duration: 1.2 }, '<.1')
     .to(['.hero-masthead', '.hero-sub', '.nav'], { autoAlpha: 1, y: 0, duration: 1, stagger: .08 }, '<.1');
 
   // hero scroll-out: the two halves of the name fan out slightly, the photographs
@@ -341,11 +339,7 @@
   });
   gsap.from('.stamp', {
     scale: 2.4, autoAlpha: 0, rotate: 30, duration: .7, ease: 'power4.in',
-    scrollTrigger: { trigger: '.collage', start: 'top 55%', toggleActions: 'play none none reverse' }
-  });
-  gsap.from('.clg--c .polaroid-inner', {
-    y: 120, rotate: 18, autoAlpha: 0, duration: 1.4, ease: 'expo.out',
-    scrollTrigger: { trigger: '.collage', start: 'top 60%', toggleActions: 'play none none reverse' }
+    scrollTrigger: { trigger: '.about-grid', start: 'top 75%', toggleActions: 'play none none reverse' }
   });
 
   /* =========================================================

@@ -12,7 +12,7 @@ A one-page, editorial-magazine portfolio built with plain HTML, CSS and JavaScri
 index.html        the whole page (6 sections)
 css/style.css     all styling, responsive rules and reduced-motion support
 js/main.js        animation and interaction
-assets/img/       placeholder images (swap for real photos)
+assets/img/       photographs and project screenshots
 assets/docs/      put your CV here as Lola-Rowe-CV.pdf
 ```
 

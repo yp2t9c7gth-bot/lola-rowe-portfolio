@@ -83,16 +83,8 @@
 
       <div class="hero-portrait">
         <div class="hero-portrait-frame">
-          <!-- Replace with your hero photograph (portrait, approx 4:5) -->
-          <img src="assets/img/hero-portrait.svg" alt="Portrait of Lola Rowe" width="800" height="1000">
+          <img src="assets/img/lola-portrait.jpg" alt="Portrait of Lola Rowe" width="1000" height="1500" fetchpriority="high">
         </div>
-
-        <figure class="hero-polaroid" data-speed="0.35">
-          <div class="polaroid-inner">
-            <img src="assets/img/hero-polaroid.svg" alt="Candid photograph placeholder" width="600" height="600" loading="lazy">
-            <figcaption>caption goes here ✶</figcaption>
-          </div>
-        </figure>
 
         <div class="hero-badge" aria-hidden="true">
           <svg viewBox="0 0 200 200">
@@ -142,38 +134,12 @@
         <span class="at-big" data-split>I'm Lola!</span>
       </h2>
 
-      <div class="about-grid">
-        <div class="collage">
-          <figure class="clg clg--a" data-speed="0.15">
-            <div class="clg-frame" data-reveal="img" data-dir="up">
-              <img src="assets/img/about-1.svg" alt="Photograph of Lola placeholder" width="750" height="1000" loading="lazy">
-            </div>
-            <span class="tape tape--tl"></span>
-          </figure>
-
-          <figure class="clg clg--b" data-speed="0.45">
-            <div class="clg-frame" data-reveal="img" data-dir="left">
-              <img src="assets/img/about-2.svg" alt="Detail photograph placeholder" width="800" height="1000" loading="lazy">
-            </div>
-            <span class="tape tape--tr"></span>
-          </figure>
-
-          <figure class="clg clg--c" data-speed="-0.25">
-            <div class="polaroid-inner">
-              <img src="assets/img/about-3.svg" alt="Polaroid photograph placeholder" width="600" height="600" loading="lazy">
-              <figcaption>[ a favourite place ]</figcaption>
-            </div>
-          </figure>
-
-          <p class="note note--me" data-fade>that's me!</p>
-          <svg class="doodle doodle--arrow" viewBox="0 0 120 90" aria-hidden="true">
-            <path class="draw" d="M110 10 C 80 6, 40 20, 30 55 S 20 80, 12 82" />
-            <path class="draw" d="M4 70 L 12 84 L 26 76" />
-          </svg>
-          <svg class="doodle doodle--star" viewBox="0 0 100 100" aria-hidden="true">
+      <div class="about-grid about-grid--text">
+        <div class="about-deco" aria-hidden="true">
+          <svg class="doodle doodle--star" viewBox="0 0 100 100">
             <path class="draw" d="M50 6 L58 40 L94 50 L58 60 L50 94 L42 60 L6 50 L42 40 Z" />
           </svg>
-          <span class="stamp" aria-hidden="true">London<br>✺<br>UK</span>
+          <span class="stamp">London<br>✺<br>UK</span>
         </div>
 
         <div class="about-copy">
@@ -441,7 +407,8 @@
           <p class="xp-date">2022 – 2023</p>
         </div>
         <h3 class="xp-name" id="xp-r2">
-          <span class="xp-line" data-split>Golf Club</span>
+          <span class="xp-line" data-split>Brocket Hall</span>
+          <span class="xp-line xp-line--in" data-split>Golf Club</span>
         </h3>
         <p class="xp-pos">Food &amp; Beverage Assistant</p>
         <div class="xp-side">
@@ -468,11 +435,19 @@
 
       <!-- Feature: GlobCom -->
       <article class="bd-feature" aria-labelledby="bd-globcom">
+        <div class="bd-visual">
+          <figure class="bd-photo">
+            <div class="bd-photo-mat"><div class="bd-photo-frame" data-reveal="img" data-dir="up">
+              <img src="assets/img/lola-budapest.jpg" alt="Lola Rowe in Budapest, overlooking the Danube and the Hungarian Parliament" width="1000" height="1415" loading="lazy">
+            </div></div>
+            <figcaption>Budapest, Hungary</figcaption>
+          </figure>
         <figure class="bd-logo">
           <!-- GlobCom logo: replace this wordmark with <img src="assets/img/logos/globcom.png" alt="GlobCom logo"> -->
           <span class="bd-logo-mark" role="img" aria-label="GlobCom logo">Glob<em>Com</em></span>
           <figcaption>Leeds Beckett University</figcaption>
         </figure>
+        </div>
 
         <div class="bd-feature-text">
           <p class="bd-kicker">International collaboration</p>
@@ -581,13 +556,6 @@
         <span class="ct-2"><em class="ct-script">something</em></span>
         <span class="ct-3" data-split>brilliant.</span>
       </h2>
-
-      <figure class="contact-photo" data-speed="0.35">
-        <div class="clg-frame" data-reveal="img" data-dir="up">
-          <img src="assets/img/contact-portrait.svg" alt="Photograph of Lola placeholder" width="700" height="900" loading="lazy">
-        </div>
-        <span class="tape tape--tl"></span>
-      </figure>
 
       <div class="contact-bottom">
       <div class="contact-links">
