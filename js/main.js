@@ -406,6 +406,26 @@
   });
 
   /* =========================================================
+     EXPERIENCE — role spreads
+     ========================================================= */
+  gsap.fromTo('.xp-script', { autoAlpha: 0, rotate: -30, y: 30 }, {
+    autoAlpha: 1, rotate: -8, y: 0, duration: 1.3, ease: 'back.out(2)',
+    scrollTrigger: { trigger: '.xp-title', start: 'top 75%', toggleActions: 'play none none reverse' }
+  });
+  $$('.xp-role').forEach((role, i) => {
+    gsap.timeline({ scrollTrigger: { trigger: role, start: 'top 75%', toggleActions: 'play none none reverse' } })
+      .fromTo($$('.xp-meta, .xp-pos', role), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: .1 })
+      .fromTo($$('.xp-note, .xp-tags-label', role), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'expo.out', stagger: .08 }, .25)
+      .fromTo($$('.xp-tags li', role), { y: 14, autoAlpha: 0, rotate: () => gsap.utils.random(-8, 8) }, { y: 0, autoAlpha: 1, rotate: 0, duration: .7, ease: 'back.out(2)', stagger: .06 }, .4)
+      .fromTo($$('.xp-body p', role), { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', stagger: .12 }, .3);
+    // outlined numeral drifts against the scroll
+    gsap.fromTo($('.xp-num', role), { yPercent: 20, xPercent: i % 2 ? -10 : 10 }, {
+      yPercent: -30, xPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: role, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  /* =========================================================
      SKILLS — headline lines slide in from opposite sides
      ========================================================= */
   gsap.fromTo('.sk-line--1', { xPercent: -28 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.skills-title', start: 'top bottom', end: 'top 30%', scrub: true } });
