@@ -26,7 +26,7 @@ Settings → Pages → Deploy from a branch → choose the branch and `/ (root)`
 |---|---|
 | Photos | Replace files in `assets/img/` (JPG/WebP works; update the `src` in `index.html` if the extension changes). The hero portrait is 4:5. |
 | CV | Add `assets/docs/Lola-Rowe-CV.pdf` |
-| Projects | `index.html`, `.project` blocks: title, category, one-liner, image. Change `href="#"` to a project page later and remove `data-soon`. |
+| Projects | `index.html`, `.case` blocks in Selected Work (screenshots live in `assets/img/projects/`) |
 | Education | `index.html`, `.tl-item` blocks in the Education section |
 | About copy | `index.html`, `.about-copy` |
 

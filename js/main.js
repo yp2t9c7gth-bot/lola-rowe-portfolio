@@ -228,41 +228,41 @@
     }
   });
 
-  $$('.project').forEach((p, i) => {
-    const media = $('.project-media', p);
-    const img = $('.project-media img', p);
-    const num = $('.project-bignum', p);
+  $$('.case').forEach((c, i) => {
+    const devices = $$('.device', c);
+    const bodies = devices.map(d => $('.device-body', d));
 
-    // image reveal as each panel slides into view
-    gsap.fromTo(media,
-      { clipPath: i % 2 ? 'inset(0% 0% 100% 0%)' : 'inset(0% 100% 0% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', ease: 'expo.out', duration: 1.4,
-        scrollTrigger: { trigger: p, containerAnimation: hScroll, start: 'left 88%', toggleActions: 'play none none reverse' } });
+    // devices rise into place one after another as the case slides in
+    gsap.timeline({ scrollTrigger: { trigger: c, containerAnimation: hScroll, start: 'left 85%', toggleActions: 'play none none reverse' } })
+      .from(bodies, { yPercent: 35, autoAlpha: 0, duration: 1.3, ease: 'expo.out', stagger: .12 })
+      .from($$('.case-text > *', c), { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .07 }, .1);
 
-    // inner parallax: image drifts against the movement
-    gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none',
-      scrollTrigger: { trigger: p, containerAnimation: hScroll, start: 'left right', end: 'right left', scrub: true } });
-
-    // big outlined numerals move at their own speed (layered depth)
-    gsap.fromTo(num, { xPercent: 60 }, { xPercent: -60, ease: 'none',
-      scrollTrigger: { trigger: p, containerAnimation: hScroll, start: 'left right', end: 'right left', scrub: true } });
-
-    // (the title keeps its transform free for the CSS hover shift)
-    gsap.timeline({ scrollTrigger: { trigger: p, containerAnimation: hScroll, start: 'left 75%', toggleActions: 'play none none reverse' } })
-      .from($$('.project-meta, .project-desc', p), { y: 30, autoAlpha: 0, stagger: .12, duration: 1, ease: 'expo.out' })
-      .from($('.project-title', p), { autoAlpha: 0, clipPath: 'inset(0% 100% 0% 0%)', duration: 1.1, ease: 'expo.out' }, .06);
-
-    // hover tilt — subtle, pointer devices only
-    if (!isTouch) {
-      const rx = gsap.quickTo(media, 'rotationX', { duration: .6, ease: 'power3' });
-      const ry = gsap.quickTo(media, 'rotationY', { duration: .6, ease: 'power3' });
-      gsap.set(media, { transformPerspective: 900 });
-      media.addEventListener('pointermove', e => {
-        const r = media.getBoundingClientRect();
-        ry(((e.clientX - r.left) / r.width - .5) * 8);
-        rx(-((e.clientY - r.top) / r.height - .5) * 8);
+    // layered depth: each device drifts at its own speed while the gallery moves
+    devices.forEach(d => {
+      const depth = parseFloat(d.dataset.depth || 0);
+      gsap.fromTo(d, { yPercent: depth * 14 }, {
+        yPercent: depth * -14, ease: 'none',
+        scrollTrigger: { trigger: c, containerAnimation: hScroll, start: 'left right', end: 'right left', scrub: true }
       });
-      media.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    });
+
+    // big outlined numeral on its own layer
+    gsap.fromTo($('.case-bignum', c), { xPercent: i % 2 ? -40 : 40 }, {
+      xPercent: i % 2 ? 40 : -40, ease: 'none',
+      scrollTrigger: { trigger: c, containerAnimation: hScroll, start: 'left right', end: 'right left', scrub: true }
+    });
+
+    // hover: the devices lift and fan out slightly (pointer devices only)
+    if (!isTouch) {
+      const stage = $('.case-stage', c);
+      const lift = on => bodies.forEach((bd, k) => gsap.to(bd, {
+        y: on ? -10 - k * 6 : 0, rotation: on && k ? (k % 2 ? 2 : -2) : 0,
+        duration: .7, ease: 'expo.out', delay: on ? k * .04 : 0, overwrite: 'auto'
+      }));
+      stage.addEventListener('pointerenter', () => lift(true));
+      stage.addEventListener('pointerleave', () => lift(false));
+      stage.addEventListener('focus', () => lift(true));
+      stage.addEventListener('blur', () => lift(false));
     }
   });
 
