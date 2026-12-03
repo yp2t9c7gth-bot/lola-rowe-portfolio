@@ -216,11 +216,22 @@ section { position: relative; }
 
 /* =========================================================
    01 HERO
+   Two-column cover: the name owns the left, the photographs
+   own the right. Nothing ever sits on top of "Lola Rowe".
    ========================================================= */
 .hero {
-  height: 100vh; height: 100svh; min-height: 560px;
+  --top: calc(4.4rem + 2.4rem + 2.2rem);  /* nav + masthead + breathing room */
+  --name: min(22vw, 32svh);               /* name size */
+  --pw: min(28vw, 44svh);                 /* portrait width */
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
   overflow: hidden;
-  --pw: min(34vw, 48svh);          /* portrait width */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pw);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(2.5rem, 7vw, 8rem);
+  row-gap: clamp(1.5rem, 3svh, 2.5rem);
+  padding: var(--top) calc(var(--g) + clamp(0rem, 3vw, 3rem)) clamp(6.5rem, 14svh, 9rem) var(--g);
 }
 .hero-masthead {
   position: absolute; top: 4.4rem; left: var(--g); right: var(--g);
@@ -231,86 +242,88 @@ section { position: relative; }
   z-index: 4;
 }
 
+/* the name — always the top layer */
 .hero-name {
+  grid-column: 1; grid-row: 1; align-self: center;
+  position: relative; z-index: 6;
   font-family: var(--f-display); font-weight: 500;
-  font-size: clamp(5.5rem, min(25vw, 44svh), 32rem);
-  line-height: .78; letter-spacing: -.045em;
+  font-size: var(--name);
+  line-height: .8; letter-spacing: -.045em;
 }
-.hero-name .line { position: absolute; white-space: nowrap; overflow: hidden; padding: 0 .12em .1em .04em; margin: 0 -.12em -.1em -.04em; }
-.line--lola { top: calc(4.4rem + 3.2rem); left: calc(var(--g) - .04em); z-index: 3; }
-.line--rowe { bottom: 10svh; right: calc(var(--g) - .02em); z-index: 1; font-style: italic; font-weight: 400; }
+.hero-name .line {
+  display: block; width: max-content; white-space: nowrap;
+  overflow: hidden;                         /* mask for the letter-rise intro */
+  padding: .08em .12em .1em .04em; margin: -.08em -.12em -.1em -.04em;
+}
+.line--rowe { font-style: italic; font-weight: 400; margin-left: .62em; }
 .hero-name .char { padding-bottom: .06em; }
 
+/* the photographs — their own column, layered together */
 .hero-portrait {
-  position: absolute; z-index: 2;
+  grid-column: 2; grid-row: 1 / span 2; align-self: center;
+  position: relative; z-index: 2;
   width: var(--pw); height: calc(var(--pw) * 1.25);
-  left: calc(54% - var(--pw) / 2);
-  top: calc(54% - var(--pw) * .625);
 }
 .hero-portrait-frame { width: 100%; height: 100%; overflow: hidden; }
 .hero-portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
-.hero-caption {
-  position: absolute; left: calc(100% + .8rem); top: 46%; transform: rotate(-8deg); white-space: nowrap;
-  font-family: var(--f-hand); font-size: 1.35rem; font-weight: 700;
-}
 
 .hero-polaroid {
-  position: absolute; z-index: 4;
-  width: clamp(110px, 12vw, 190px);
-  left: calc(54% - var(--pw) / 2 - clamp(60px, 7vw, 120px));
-  top: 58%;
-  transform: rotate(-8deg);
+  position: absolute; z-index: 3;
+  width: 44%; max-width: 190px;
+  right: -14%; bottom: -10%;
+  transform: rotate(6deg);
 }
-
-.hero-sub {
-  position: absolute; left: var(--g); bottom: 12svh; z-index: 4;
-  display: flex; align-items: flex-end; gap: .2rem;
-}
-.hero-sub-sans {
-  font-size: clamp(.8rem, 1vw, 1rem); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.35;
-}
-.hero-sub-script {
-  font-family: var(--f-script); font-size: clamp(3rem, 5.5vw, 6rem); line-height: .6;
-  transform: rotate(-8deg) translate(-.2em, .15em);
-  display: inline-block;
-}
+.hero-polaroid .polaroid-inner figcaption { font-size: clamp(.95rem, 1.1vw, 1.2rem); }
 
 .hero-badge {
   position: absolute; z-index: 4;
-  width: clamp(96px, 10vw, 150px); aspect-ratio: 1;
-  right: calc(46% - var(--pw) / 2 - clamp(48px, 5vw, 75px));
-  top: calc(54% - var(--pw) * .625 - clamp(30px, 3vw, 50px));
+  width: clamp(88px, 8.5vw, 136px); aspect-ratio: 1;
+  left: -16%; top: -7%;
   display: grid; place-items: center;
   background: var(--red); color: var(--cream); border-radius: 50%;
 }
 .hero-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-badge text { fill: currentColor; font-family: var(--f-sans); font-size: 15px; font-weight: 600; letter-spacing: 2.6px; text-transform: uppercase; }
-.hero-badge-core { font-size: 1.6rem; }
+.hero-badge-core { font-size: 1.5rem; }
 .motion .hero-badge svg { animation: spin 18s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.hero-scroll {
-  position: absolute; right: var(--g); top: calc(4.4rem + 3rem); z-index: 4;
-  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; text-decoration: none;
-  display: flex; gap: .6rem; align-items: center;
+/* subtitle — sans block and script side by side, never overlapping */
+.hero-sub {
+  grid-column: 1; grid-row: 2; align-self: end;
+  position: relative; z-index: 5;
+  display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.1rem;
+  padding-left: .2rem;
 }
-.hero-scroll i { font-style: normal; display: inline-block; }
-.motion .hero-scroll i { animation: bob 1.8s var(--ease) infinite; }
-@keyframes bob { 50% { transform: translateY(5px); } }
+.hero-sub-sans {
+  font-size: clamp(.78rem, .95vw, .95rem); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.45;
+  padding-right: 1.1rem; border-right: 1px solid currentColor;
+}
+.hero-sub-script {
+  font-family: var(--f-script); font-size: clamp(2.8rem, 4.4vw, 4.8rem); line-height: 1;
+  display: inline-block; transform: rotate(-6deg); padding: 0 .2em .1em 0;
+}
 
-@media (max-width: 760px) {
-  .hero { --pw: min(62vw, 42svh); }
+
+/* phones & portrait tablets: stack name → photographs → subtitle */
+@media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  .hero {
+    --top: calc(4.4rem + 2.2rem + 1.4rem);
+    --name: min(31vw, 17svh);
+    --pw: min(56vw, 34svh);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    row-gap: 1.6rem;
+    padding: var(--top) var(--g) 5rem;
+  }
   .hero-masthead .hm-mid { display: none; }
-  .hero-name { font-size: min(33vw, 30svh); }
-  .line--lola { top: calc(4.4rem + 2.6rem); }
-  .line--rowe { bottom: 15svh; }
-  .hero-portrait { left: calc(50% - var(--pw) / 2); top: calc(50% - var(--pw) * .625); }
-  .hero-polaroid { width: 96px; left: .6rem; top: 50%; }
-  .hero-badge { width: 88px; right: .6rem; top: auto; bottom: calc(15svh + min(33vw, 30svh) * .8 + .2rem); }
-  .hero-sub { bottom: 4.5svh; }
-  .hero-sub-script { font-size: 3rem; }
-  .hero-scroll span { display: none; }
-  .hero-caption { display: none; }
+  .hero-name { grid-row: 1; }
+  .line--rowe { margin-left: .4em; }
+  .hero-portrait { grid-column: 1; grid-row: 2; justify-self: end; margin-right: 6%; }
+  .hero-polaroid { width: 46%; right: auto; left: -40%; bottom: 6%; transform: rotate(-7deg); }
+  .hero-badge { width: 78px; left: -34%; top: 6%; }
+  .hero-sub { grid-row: 3; }
+  .hero-sub-script { font-size: 2.6rem; }
 }
 
 /* =========================================================

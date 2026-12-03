@@ -143,7 +143,7 @@
   gsap.set([...lolaChars, ...roweChars], { yPercent: 118, rotate: 6 });
   gsap.set('.hero-portrait-frame', { clipPath: 'inset(100% 0% 0% 0%)' });
   gsap.set('.hero-portrait-frame img', { scale: 1.35 });
-  gsap.set(['.hero-masthead', '.hero-sub', '.hero-scroll', '.hero-caption'], { autoAlpha: 0, y: 20 });
+  gsap.set(['.hero-masthead', '.hero-sub'], { autoAlpha: 0, y: 20 });
   gsap.set('.hero-badge', { scale: 0, rotate: -90 });
   gsap.set('.hero-polaroid .polaroid-inner', { autoAlpha: 0, y: 60, rotate: -14 });
   gsap.set('.nav', { autoAlpha: 0 });
@@ -168,19 +168,18 @@
     .to(roweChars, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .07 }, '<.35')
     .to('.hero-badge', { scale: 1, rotate: 0, duration: 1.2, ease: 'back.out(1.6)' }, '<.4')
     .to('.hero-polaroid .polaroid-inner', { autoAlpha: 1, y: 0, rotate: 0, duration: 1.2 }, '<.1')
-    .to(['.hero-masthead', '.hero-sub', '.hero-scroll', '.hero-caption', '.nav'], { autoAlpha: 1, y: 0, duration: 1, stagger: .08 }, '<.1');
+    .to(['.hero-masthead', '.hero-sub', '.nav'], { autoAlpha: 1, y: 0, duration: 1, stagger: .08 }, '<.1');
 
-  // hero scroll-out: the name splits apart, the cover photo drifts
+  // hero scroll-out: the two halves of the name fan out slightly, the photographs
+  // move on their own layer — all within their own columns, so the name stays clear
   const heroTl = gsap.timeline({
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
   heroTl
-    .to('.line--lola', { xPercent: -18, ease: 'none' }, 0)
-    .to('.line--rowe', { xPercent: 16, ease: 'none' }, 0)
-    .to('.hero-portrait', { yPercent: 22, ease: 'none' }, 0)
-    .to('.hero-portrait-frame img', { scale: 1.15, ease: 'none' }, 0)
-    .to('.hero-badge', { yPercent: -160, ease: 'none' }, 0)
-    .to('.hero-sub', { yPercent: -120, ease: 'none' }, 0);
+    .to('.line--lola', { xPercent: -6, ease: 'none' }, 0)
+    .to('.line--rowe', { xPercent: 5, ease: 'none' }, 0)
+    .to('.hero-portrait', { yPercent: 8, ease: 'none' }, 0)
+    .to('.hero-portrait-frame img', { scale: 1.12, ease: 'none' }, 0);
 
   /* =========================================================
      MARQUEES — continuous, react to scroll speed & direction
