@@ -426,6 +426,27 @@
   });
 
   /* =========================================================
+     BEYOND THE DEGREE — logo, stamps and cards
+     ========================================================= */
+  gsap.fromTo('.bd-script', { autoAlpha: 0, rotate: -40, y: 30 }, {
+    autoAlpha: 1, rotate: -10, y: 0, duration: 1.3, ease: 'back.out(2)',
+    scrollTrigger: { trigger: '.bd-title', start: 'top 75%', toggleActions: 'play none none reverse' }
+  });
+  gsap.timeline({ scrollTrigger: { trigger: '.bd-feature', start: 'top 75%', toggleActions: 'play none none reverse' } })
+    .fromTo('.bd-logo', { autoAlpha: 0, rotate: -12, y: 60 }, { autoAlpha: 1, rotate: -3, y: 0, duration: 1.4, ease: 'expo.out' })
+    .fromTo('.bd-feature-text > :not(.bd-stamps)', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: .08 }, .15)
+    .fromTo('.bd-stamps li', { scale: 1.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5, ease: 'power4.in', stagger: .12 }, .7);
+  gsap.fromTo('.bd-logo', { yPercent: 8 }, {
+    yPercent: -8, ease: 'none',
+    scrollTrigger: { trigger: '.bd-feature', start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+  $$('.bd-card').forEach((card, i) => {
+    gsap.timeline({ scrollTrigger: { trigger: '.bd-cards', start: 'top 80%', toggleActions: 'play none none reverse' } })
+      .fromTo(card, { y: 120, rotate: i ? 10 : -10, autoAlpha: 0 }, { y: 0, rotate: 0, autoAlpha: 1, duration: 1.3, ease: 'expo.out', delay: i * .15, clearProps: 'transform' })
+      .fromTo($('.bd-stamp', card), { scale: 2.2, autoAlpha: 0 }, { scale: 1, autoAlpha: .85, duration: .45, ease: 'power4.in' }, '-=.5');
+  });
+
+  /* =========================================================
      SKILLS — headline lines slide in from opposite sides
      ========================================================= */
   gsap.fromTo('.sk-line--1', { xPercent: -28 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.skills-title', start: 'top bottom', end: 'top 30%', scrub: true } });
