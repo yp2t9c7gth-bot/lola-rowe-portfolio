@@ -683,6 +683,40 @@ section { position: relative; }
   .case-text { width: 86vw; }
 }
 
+/* behind the build — a short editorial note after the case studies */
+.build {
+  position: relative; width: min(86vw, 40rem);
+  padding-left: clamp(1.2rem, 2.4vw, 2.4rem); border-left: 1px solid rgba(241, 227, 206, .55);
+}
+.build-kicker { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+.build-kicker::before { content: "— "; }
+.build-title {
+  position: relative; margin-top: .8rem;
+  font-family: var(--f-poster); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2.6rem, 5.2vw, 5.4rem); line-height: .9;
+}
+.build-title em { font-family: var(--f-display); font-weight: 400; text-transform: none; letter-spacing: -.03em; }
+.build-script {
+  display: block; width: max-content; margin: -.15em 6% -.3em auto;
+  font-family: var(--f-script); text-transform: none; font-size: .7em; line-height: 1;
+  transform: rotate(-8deg); color: var(--blue);
+}
+.build-lead { margin-top: clamp(1.2rem, 2.4vw, 2rem); font-family: var(--f-display); font-size: clamp(1.05rem, 1.45vw, 1.4rem); line-height: 1.4; }
+.build-copy { margin-top: .9rem; font-size: clamp(.9rem, 1vw, 1rem); line-height: 1.6; opacity: .85; }
+.build-steps { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.3rem; list-style: none; }
+.build-steps li {
+  font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; line-height: 1.2;
+  border: 1px solid rgba(241, 227, 206, .6); padding: .32rem .6rem;
+}
+.build-steps li:nth-child(3n + 1) { background: var(--cream); color: var(--red); border-color: var(--cream); }
+.build-tools { margin-top: 1.2rem; font-family: var(--f-display); font-style: italic; font-size: clamp(1.1rem, 1.5vw, 1.4rem); }
+.build-tools span { font-family: var(--f-sans); font-style: normal; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; opacity: .7; margin-right: .6rem; vertical-align: middle; }
+.build-tools i { font-style: normal; font-size: .8em; margin: 0 .3rem; }
+@media (max-width: 760px) {
+  .build-lead { font-size: 1rem; }
+  .build-copy { font-size: .86rem; line-height: 1.5; }
+}
+
 .work-outro { width: min(80vw, 34rem); }
 .wo-script { font-family: var(--f-script); font-size: clamp(2.6rem, 5vw, 5rem); transform: rotate(-6deg); }
 .wo-big { font-family: var(--f-poster); text-transform: uppercase; font-size: clamp(2.8rem, 6vw, 6rem); line-height: .92; margin-top: .6rem; }

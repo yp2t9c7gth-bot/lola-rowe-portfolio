@@ -264,6 +264,11 @@
     }
   });
 
+  // behind the build: lines settle in as the note slides into view
+  gsap.timeline({ scrollTrigger: { trigger: '.build', containerAnimation: hScroll, start: 'left 80%', toggleActions: 'play none none reverse' } })
+    .fromTo('.build > *:not(.build-steps)', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: .08 })
+    .fromTo('.build-steps li', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'back.out(2)', stagger: .05 }, .4);
+
   gsap.fromTo('.work-script', { rotate: -24, scale: .6, autoAlpha: 0 }, {
     rotate: -10, scale: 1, autoAlpha: 1, ease: 'back.out(2)', duration: 1.2,
     scrollTrigger: { trigger: '.work', start: 'top 40%', toggleActions: 'play none none reverse' }
