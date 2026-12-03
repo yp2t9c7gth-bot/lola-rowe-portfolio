@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<rect width="800" height="1000" fill="#600F0B"/>
+<circle cx="400.0" cy="460.0" r="224.00000000000003" fill="#F1E3CE" opacity=".9"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#F1E3CE" font-size="26" letter-spacing="2">
+<text x="40.0" y="70.0">PLACEHOLDER</text>
+<text x="760.0" y="70.0" text-anchor="end">800×1000</text>
+<text x="40.0" y="940.0">ABOUT — DETAIL SHOT</text>
+</g>
+</svg>

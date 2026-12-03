@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<rect width="600" height="600" fill="#600F0B"/>
+<circle cx="300.0" cy="276.0" r="168.00000000000003" fill="#F1E3CE" opacity=".9"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#F1E3CE" font-size="19" letter-spacing="2">
+<text x="30.0" y="42.00000000000001">PLACEHOLDER</text>
+<text x="570.0" y="42.00000000000001" text-anchor="end">600×600</text>
+<text x="30.0" y="564.0">CANDID SNAPSHOT</text>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<rect width="600" height="600" fill="#F1E3CE"/>
+<rect x="0" y="108.0" width="600" height="24.0" fill="#600F0B" opacity=".85"/><rect x="0" y="168.0" width="600" height="24.0" fill="#600F0B" opacity=".85"/><rect x="0" y="228.0" width="600" height="24.0" fill="#600F0B" opacity=".85"/><rect x="0" y="288.0" width="600" height="24.0" fill="#600F0B" opacity=".85"/><rect x="0" y="348.0" width="600" height="24.0" fill="#600F0B" opacity=".85"/><rect x="0" y="408.0" width="600" height="24.0" fill="#600F0B" opacity=".85"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#600F0B" font-size="19" letter-spacing="2">
+<text x="30.0" y="42.00000000000001">PLACEHOLDER</text>
+<text x="570.0" y="42.00000000000001" text-anchor="end">600×600</text>
+<text x="30.0" y="564.0">ABOUT — POLAROID</text>
+</g>
+</svg>

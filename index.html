@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lola Rowe — Marketing &amp; PR Portfolio</title>
+  <meta name="description" content="Lola Rowe — Marketing and Public Relations student at Leeds Beckett University. Portfolio of website development, social media, content, PR and marketing strategy work.">
+  <meta name="theme-color" content="#C5D4E4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23600F0B'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23F1E3CE'%3ELR%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Caveat:wght@500;700&family=Inter+Tight:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Decide on motion before first paint so the intro curtain never flashes -->
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+    }
+  </script>
+</head>
+<body>
+
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- ============ INTRO CURTAIN ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-top">
+      <span>Issue Nº 01</span>
+      <span>The Marketing &amp; PR Edition</span>
+    </div>
+    <div class="loader-count"><span class="loader-num">0</span><span class="loader-pct">%</span></div>
+    <p class="loader-script">now printing&hellip;</p>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav-mark" aria-label="Lola Rowe — back to top">L<em>R</em></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about"><sup>02</sup>About</a>
+      <a href="#work"><sup>03</sup>Work</a>
+      <a href="#experience"><sup>04</sup>Experience</a>
+      <a href="#skills"><sup>05</sup>Skills</a>
+      <a href="#contact"><sup>06</sup>Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <a href="#about"><sup>02</sup>About</a>
+    <a href="#work"><sup>03</sup>Work</a>
+    <a href="#experience"><sup>04</sup>Experience</a>
+    <a href="#skills"><sup>05</sup>Skills</a>
+    <a href="#contact"><sup>06</sup>Contact</a>
+    <p class="menu-script">see you inside</p>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ 01 HERO ============ -->
+    <section class="hero" data-bg="blue" aria-labelledby="hero-title">
+      <div class="hero-masthead">
+        <span class="hm-item">Issue Nº 01</span>
+        <span class="hm-item hm-mid">The Marketing &amp; PR Edition</span>
+        <span class="hm-item">Leeds, UK</span>
+      </div>
+
+      <h1 class="hero-name" id="hero-title" aria-label="Lola Rowe">
+        <span class="line line--lola" data-chars>Lola</span>
+        <span class="line line--rowe" data-chars>Rowe</span>
+      </h1>
+
+      <div class="hero-portrait">
+        <div class="hero-portrait-frame">
+          <!-- Replace with your hero photograph (portrait, approx 4:5) -->
+          <img src="assets/img/hero-portrait.svg" alt="Portrait of Lola Rowe" width="800" height="1000">
+        </div>
+        <span class="hero-caption">(cover star)</span>
+      </div>
+
+      <figure class="hero-polaroid" data-speed="0.6">
+        <div class="polaroid-inner">
+          <img src="assets/img/hero-polaroid.svg" alt="Candid photograph placeholder" width="600" height="600" loading="lazy">
+          <figcaption>caption goes here ✶</figcaption>
+        </div>
+      </figure>
+
+      <p class="hero-sub">
+        <span class="hero-sub-sans">Marketing &amp;<br>Public Relations</span>
+        <span class="hero-sub-script">Portfolio</span>
+      </p>
+
+      <div class="hero-badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#badge-circle" textLength="486" lengthAdjust="spacing">Open to work experience ✺ Leeds Beckett ✺ </textPath></text>
+        </svg>
+        <span class="hero-badge-core">✺</span>
+      </div>
+
+      <a href="#about" class="hero-scroll"><span>Scroll to read the issue</span> <i aria-hidden="true">↓</i></a>
+    </section>
+
+    <!-- ============ MARQUEE TAPES ============ -->
+    <div class="tapes" aria-hidden="true">
+      <div class="marquee marquee--red" data-dir="1">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Marketing</span><i>✺</i><span class="m-script">public relations</span><i>✺</i><span>Content</span><i>✺</i><span class="m-serif">Strategy</span><i>✺</i><span>Social</span><i>✺</i><span class="m-script">storytelling</span><i>✺</i>
+          </div>
+          <div class="marquee-group">
+            <span>Marketing</span><i>✺</i><span class="m-script">public relations</span><i>✺</i><span>Content</span><i>✺</i><span class="m-serif">Strategy</span><i>✺</i><span>Social</span><i>✺</i><span class="m-script">storytelling</span><i>✺</i>
+          </div>
+        </div>
+      </div>
+      <div class="marquee marquee--cream" data-dir="-1">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="m-serif">Lola Rowe</span><i>●</i><span>Portfolio</span><i>●</i><span class="m-serif">Issue Nº 01</span><i>●</i><span>Leeds Beckett</span><i>●</i><span class="m-serif">Lola Rowe</span><i>●</i><span>Portfolio</span><i>●</i>
+          </div>
+          <div class="marquee-group">
+            <span class="m-serif">Lola Rowe</span><i>●</i><span>Portfolio</span><i>●</i><span class="m-serif">Issue Nº 01</span><i>●</i><span>Leeds Beckett</span><i>●</i><span class="m-serif">Lola Rowe</span><i>●</i><span>Portfolio</span><i>●</i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 02 ABOUT ============ -->
+    <section class="about" id="about" data-bg="cream" aria-labelledby="about-title">
+      <div class="sec-label"><span>(02)</span><span>About me</span><span class="sec-label-rule"></span><span>p. 02</span></div>
+
+      <h2 class="about-title" id="about-title">
+        <span class="at-script">hello,</span>
+        <span class="at-big" data-split>I'm Lola.</span>
+      </h2>
+
+      <div class="about-grid">
+        <div class="collage">
+          <figure class="clg clg--a" data-speed="0.15">
+            <div class="clg-frame" data-reveal="img" data-dir="up">
+              <img src="assets/img/about-1.svg" alt="Photograph of Lola placeholder" width="750" height="1000" loading="lazy">
+            </div>
+            <span class="tape tape--tl"></span>
+          </figure>
+
+          <figure class="clg clg--b" data-speed="0.45">
+            <div class="clg-frame" data-reveal="img" data-dir="left">
+              <img src="assets/img/about-2.svg" alt="Detail photograph placeholder" width="800" height="1000" loading="lazy">
+            </div>
+            <span class="tape tape--tr"></span>
+          </figure>
+
+          <figure class="clg clg--c" data-speed="-0.25">
+            <div class="polaroid-inner">
+              <img src="assets/img/about-3.svg" alt="Polaroid photograph placeholder" width="600" height="600" loading="lazy">
+              <figcaption>[ a favourite moment ]</figcaption>
+            </div>
+          </figure>
+
+          <p class="note note--me" data-fade>that's me!</p>
+          <svg class="doodle doodle--arrow" viewBox="0 0 120 90" aria-hidden="true">
+            <path class="draw" d="M110 10 C 80 6, 40 20, 30 55 S 20 80, 12 82" />
+            <path class="draw" d="M4 70 L 12 84 L 26 76" />
+          </svg>
+          <svg class="doodle doodle--star" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="draw" d="M50 6 L58 40 L94 50 L58 60 L50 94 L42 60 L6 50 L42 40 Z" />
+          </svg>
+          <span class="stamp" aria-hidden="true">Leeds<br>✺<br>2026</span>
+        </div>
+
+        <div class="about-copy">
+          <p class="about-lede" data-fill>
+            I'm a Marketing &amp; Public Relations student at Leeds Beckett University, drawn to the place where storytelling meets strategy — and I'm looking for work experience where I can learn, contribute and create.
+          </p>
+          <p class="about-body" data-fade>
+            [Draft copy — a short, personal introduction to finalise. What got you into marketing and PR, the kind of work that excites you, and what you'd bring to a team.]
+          </p>
+
+          <dl class="factsheet" data-fade>
+            <div><dt>Name</dt><dd>Lola Rowe</dd></div>
+            <div><dt>Studying</dt><dd>Marketing &amp; Public Relations</dd></div>
+            <div><dt>Where</dt><dd>Leeds Beckett University</dd></div>
+            <div><dt>Looking for</dt><dd>Work experience</dd></div>
+            <div><dt>Currently</dt><dd>[ add something you're into right now ]</dd></div>
+          </dl>
+          <p class="note note--sign" data-fade>Lola x</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 SELECTED WORK (horizontal) ============ -->
+    <section class="work" id="work" data-bg="red" aria-labelledby="work-title">
+      <div class="work-pin">
+        <div class="work-track">
+
+          <div class="work-intro">
+            <div class="sec-label"><span>(03)</span><span>Selected work</span><span class="sec-label-rule"></span><span>p. 03</span></div>
+            <h2 class="work-title" id="work-title">
+              <span class="wt-1" data-split>Selected</span>
+              <span class="wt-2" data-split>Work</span>
+            </h2>
+            <p class="work-script">a few favourites</p>
+            <p class="work-hint"><span>Keep scrolling</span> <i aria-hidden="true">→</i></p>
+          </div>
+
+          <article class="project project--1">
+            <span class="project-bignum" aria-hidden="true">01</span>
+            <a href="#" class="project-link" data-cursor="View" data-soon>
+              <div class="project-media"><div class="project-media-inner">
+                <img src="assets/img/work-01.svg" alt="Website development project placeholder" width="1200" height="900" loading="lazy">
+              </div><span class="project-hover">View project <i>↗</i></span></div>
+              <div class="project-meta"><span>01</span><span>Website development</span></div>
+              <h3 class="project-title">[Project title]</h3>
+              <p class="project-desc">One line on the brief, your role and what you made.</p>
+            </a>
+          </article>
+
+          <article class="project project--2">
+            <span class="project-bignum" aria-hidden="true">02</span>
+            <a href="#" class="project-link" data-cursor="View" data-soon>
+              <div class="project-media"><div class="project-media-inner">
+                <img src="assets/img/work-02.svg" alt="Social media marketing project placeholder" width="900" height="1125" loading="lazy">
+              </div><span class="project-hover">View project <i>↗</i></span></div>
+              <div class="project-meta"><span>02</span><span>Social media marketing</span></div>
+              <h3 class="project-title">[Project title]</h3>
+              <p class="project-desc">One line on the brief, your role and what you made.</p>
+            </a>
+          </article>
+
+          <article class="project project--3">
+            <span class="project-bignum" aria-hidden="true">03</span>
+            <a href="#" class="project-link" data-cursor="View" data-soon>
+              <div class="project-media"><div class="project-media-inner">
+                <img src="assets/img/work-03.svg" alt="Content creation project placeholder" width="900" height="1200" loading="lazy">
+              </div><span class="project-hover">View project <i>↗</i></span></div>
+              <div class="project-meta"><span>03</span><span>Content creation</span></div>
+              <h3 class="project-title">[Project title]</h3>
+              <p class="project-desc">One line on the brief, your role and what you made.</p>
+            </a>
+          </article>
+
+          <article class="project project--4">
+            <span class="project-bignum" aria-hidden="true">04</span>
+            <a href="#" class="project-link" data-cursor="View" data-soon>
+              <div class="project-media"><div class="project-media-inner">
+                <img src="assets/img/work-04.svg" alt="Public relations project placeholder" width="1200" height="900" loading="lazy">
+              </div><span class="project-hover">View project <i>↗</i></span></div>
+              <div class="project-meta"><span>04</span><span>Public relations</span></div>
+              <h3 class="project-title">[Project title]</h3>
+              <p class="project-desc">One line on the brief, your role and what you made.</p>
+            </a>
+          </article>
+
+          <article class="project project--5">
+            <span class="project-bignum" aria-hidden="true">05</span>
+            <a href="#" class="project-link" data-cursor="View" data-soon>
+              <div class="project-media"><div class="project-media-inner">
+                <img src="assets/img/work-05.svg" alt="Marketing strategy project placeholder" width="1000" height="1000" loading="lazy">
+              </div><span class="project-hover">View project <i>↗</i></span></div>
+              <div class="project-meta"><span>05</span><span>Marketing strategy</span></div>
+              <h3 class="project-title">[Project title]</h3>
+              <p class="project-desc">One line on the brief, your role and what you made.</p>
+            </a>
+          </article>
+
+          <div class="work-outro">
+            <p class="wo-script">to be continued&hellip;</p>
+            <p class="wo-big">Full case studies<br><em>coming soon</em></p>
+          </div>
+        </div>
+
+        <div class="work-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 EXPERIENCE ============ -->
+    <section class="experience" id="experience" data-bg="blue" aria-labelledby="exp-title">
+      <div class="sec-label"><span>(04)</span><span>Experience</span><span class="sec-label-rule"></span><span>p. 04</span></div>
+
+      <div class="exp-head">
+        <h2 class="exp-title" id="exp-title">
+          <span data-split>The story</span>
+          <span class="exp-title-2"><em class="exp-script">so</em><span data-split>far</span></span>
+        </h2>
+        <p class="exp-aside" data-fade>education, experience<br>&amp; client work
+          <svg viewBox="0 0 120 30" aria-hidden="true"><path class="draw" d="M4 20 C 30 4, 60 30, 116 10"/></svg>
+        </p>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl-rail" aria-hidden="true"><span class="tl-progress"></span><span class="tl-dot"></span></li>
+
+        <li class="tl-item tl-item--l">
+          <span class="tl-ch" aria-hidden="true">Ch.01</span>
+          <div class="tl-body">
+            <p class="tl-kicker">Education</p>
+            <h3 class="tl-head">Leeds Beckett University</h3>
+            <p class="tl-sub">Marketing &amp; Public Relations</p>
+            <p class="tl-date">[Start year] — Present</p>
+            <p class="tl-text">[Add modules, projects or highlights you'd like to mention.]</p>
+          </div>
+        </li>
+
+        <li class="tl-item tl-item--r">
+          <span class="tl-ch" aria-hidden="true">Ch.02</span>
+          <div class="tl-body">
+            <p class="tl-kicker">Professional experience</p>
+            <h3 class="tl-head">[Role title]</h3>
+            <p class="tl-sub">[Organisation]</p>
+            <p class="tl-date">[Dates]</p>
+            <p class="tl-text">[What you did and what you learned — one or two lines.]</p>
+          </div>
+        </li>
+
+        <li class="tl-item tl-item--l">
+          <span class="tl-ch" aria-hidden="true">Ch.03</span>
+          <div class="tl-body">
+            <p class="tl-kicker">Client project</p>
+            <h3 class="tl-head">[Client name]</h3>
+            <p class="tl-sub">[Project type]</p>
+            <p class="tl-date">[Dates]</p>
+            <figure class="tl-img" data-reveal="img" data-dir="left">
+              <img src="assets/img/exp-1.svg" alt="Client project image placeholder" width="800" height="600" loading="lazy">
+            </figure>
+          </div>
+        </li>
+
+        <li class="tl-item tl-item--r tl-item--next">
+          <span class="tl-ch" aria-hidden="true">Ch.04</span>
+          <div class="tl-body">
+            <p class="tl-kicker">Next chapter</p>
+            <h3 class="tl-head">Work experience</h3>
+            <p class="tl-sub">Amber Mountain Marketing?</p>
+            <p class="tl-script">fingers crossed&hellip;</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 05 SKILLS ============ -->
+    <section class="skills" id="skills" data-bg="cream" aria-labelledby="skills-title">
+      <div class="sec-label"><span>(05)</span><span>Skills</span><span class="sec-label-rule"></span><span>p. 05</span></div>
+
+      <h2 class="skills-title" id="skills-title">
+        <span class="sk-line sk-line--1">Creative.</span>
+        <span class="sk-line sk-line--2"><em>Strategic.</em></span>
+        <span class="sk-line sk-line--3">Digital.</span>
+      </h2>
+
+      <div class="sticker-board" aria-label="Decorative skill stickers">
+        <p class="sticker-note">(drag us around!)</p>
+        <span class="sticker sticker--1">Canva</span>
+        <span class="sticker sticker--2">SEO</span>
+        <span class="sticker sticker--3">AI&nbsp;✶&nbsp;web</span>
+        <span class="sticker sticker--4">#social</span>
+        <span class="sticker sticker--5">PR</span>
+      </div>
+
+      <div class="skills-filter" role="group" aria-label="Filter skills">
+        <span class="sf-label">Index —</span>
+        <button class="sf-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="sf-btn" data-filter="creative" aria-pressed="false">Creative</button>
+        <button class="sf-btn" data-filter="strategic" aria-pressed="false">Strategic</button>
+        <button class="sf-btn" data-filter="digital" aria-pressed="false">Digital</button>
+      </div>
+
+      <ul class="skill-index">
+        <li class="skill-row" data-cat="creative" tabindex="0">
+          <span class="sr-num">01</span><span class="sr-name">Canva</span>
+          <span class="sr-note">design, decks &amp; everything in between</span><span class="sr-cat">Creative</span>
+        </li>
+        <li class="skill-row" data-cat="creative" tabindex="0">
+          <span class="sr-num">02</span><span class="sr-name">Content creation</span>
+          <span class="sr-note">made to stop the scroll</span><span class="sr-cat">Creative</span>
+        </li>
+        <li class="skill-row" data-cat="digital" tabindex="0">
+          <span class="sr-num">03</span><span class="sr-name">Social media marketing</span>
+          <span class="sr-note">platforms, planning, people</span><span class="sr-cat">Digital</span>
+        </li>
+        <li class="skill-row" data-cat="digital" tabindex="0">
+          <span class="sr-num">04</span><span class="sr-name">SEO</span>
+          <span class="sr-note">helping the right people find you</span><span class="sr-cat">Digital</span>
+        </li>
+        <li class="skill-row" data-cat="digital" tabindex="0">
+          <span class="sr-num">05</span><span class="sr-name">AI-assisted web dev</span>
+          <span class="sr-note">like this very website</span><span class="sr-cat">Digital</span>
+        </li>
+        <li class="skill-row" data-cat="strategic" tabindex="0">
+          <span class="sr-num">06</span><span class="sr-name">Public relations</span>
+          <span class="sr-note">the right story, the right audience</span><span class="sr-cat">Strategic</span>
+        </li>
+        <li class="skill-row" data-cat="strategic" tabindex="0">
+          <span class="sr-num">07</span><span class="sr-name">Marketing strategy</span>
+          <span class="sr-note">the thinking behind the pretty</span><span class="sr-cat">Strategic</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="contact" id="contact" data-bg="red" aria-labelledby="contact-title">
+      <div class="sec-label"><span>(06)</span><span>Contact</span><span class="sec-label-rule"></span><span>p. 06</span></div>
+
+      <p class="contact-letter" data-fade>Dear Amber Mountain Marketing,<br>I'd love to learn from your team.</p>
+
+      <h2 class="contact-title" id="contact-title">
+        <span class="ct-1" data-split>Let's make</span>
+        <span class="ct-2"><em class="ct-script">something</em></span>
+        <span class="ct-3" data-split>brilliant.</span>
+      </h2>
+
+      <figure class="contact-photo" data-speed="0.35">
+        <div class="clg-frame" data-reveal="img" data-dir="up">
+          <img src="assets/img/contact-portrait.svg" alt="Photograph of Lola placeholder" width="700" height="900" loading="lazy">
+        </div>
+        <span class="tape tape--tl"></span>
+      </figure>
+
+      <div class="contact-bottom">
+      <div class="contact-links">
+        <!-- Replace with your real email address -->
+        <a class="contact-email" href="mailto:your.name@email.com" data-cursor="Say hi">
+          <span class="ce-label">Email</span>
+          <span class="ce-value">your.name@email.com</span>
+        </a>
+        <!-- Replace with your LinkedIn profile URL -->
+        <a class="contact-li" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-cursor="Connect">
+          <span class="ce-label">LinkedIn</span>
+          <span class="ce-value">/in/your-profile <i>↗</i></span>
+        </a>
+      </div>
+
+      <!-- Add your CV as assets/docs/Lola-Rowe-CV.pdf -->
+      <a class="cv-btn" href="assets/docs/Lola-Rowe-CV.pdf" download data-cursor="PDF">
+        <span class="cv-inner">Download<br><em>my CV</em><i aria-hidden="true">↓</i></span>
+      </a>
+      </div>
+
+      <footer class="footer">
+        <div class="marquee marquee--foot" data-dir="-1" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group"><span>Thanks for reading</span><i>✺</i><span class="m-script">see you soon</span><i>✺</i><span>Thanks for reading</span><i>✺</i><span class="m-script">see you soon</span><i>✺</i></div>
+            <div class="marquee-group"><span>Thanks for reading</span><i>✺</i><span class="m-script">see you soon</span><i>✺</i><span>Thanks for reading</span><i>✺</i><span class="m-script">see you soon</span><i>✺</i></div>
+          </div>
+        </div>
+        <div class="footer-row">
+          <span>© <span class="year">2026</span> Lola Rowe</span>
+          <span>Made in Leeds</span>
+          <a href="#top" class="to-top">Back to the cover ↑</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

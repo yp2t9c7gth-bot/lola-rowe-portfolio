@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<rect width="1200" height="900" fill="#C5D4E4"/>
+<rect x="144.0" y="144.0" width="912.0" height="522.0" fill="none" stroke="#600F0B" stroke-width="10"/><line x1="144.0" y1="234.0" x2="1056.0" y2="234.0" stroke="#600F0B" stroke-width="10"/><rect x="216.0" y="306.0" width="360.0" height="288.0" fill="#600F0B"/><rect x="648.0" y="324.0" width="336.00000000000006" height="22.5" fill="#600F0B"/><rect x="648.0" y="396.0" width="336.00000000000006" height="22.5" fill="#600F0B"/><rect x="648.0" y="468.0" width="336.00000000000006" height="22.5" fill="#600F0B"/><rect x="648.0" y="540.0" width="336.00000000000006" height="22.5" fill="#600F0B"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#600F0B" font-size="38" letter-spacing="2">
+<text x="60.0" y="63.00000000000001">PLACEHOLDER</text>
+<text x="1140.0" y="63.00000000000001" text-anchor="end">1200×900</text>
+<text x="60.0" y="846.0">WEBSITE DEVELOPMENT</text>
+</g>
+</svg>

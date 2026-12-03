@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" width="750" height="1000">
+<rect width="750" height="1000" fill="#C5D4E4"/>
+<path d="M164.99999999999997 840.0 V430.0 A210.00000000000003 210.00000000000003 0 0 1 585.0 430.0 V840.0 Z" fill="#600F0B" opacity=".9"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#600F0B" font-size="24" letter-spacing="2">
+<text x="37.5" y="70.0">PLACEHOLDER</text>
+<text x="712.5" y="70.0" text-anchor="end">750×1000</text>
+<text x="37.5" y="940.0">ABOUT — MAIN PHOTO</text>
+</g>
+</svg>

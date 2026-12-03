@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 900" width="700" height="900">
+<rect width="700" height="900" fill="#C5D4E4"/>
+<path d="M153.99999999999997 756.0 V394.0 A196.00000000000003 196.00000000000003 0 0 1 546.0 394.0 V756.0 Z" fill="#600F0B" opacity=".9"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#600F0B" font-size="22" letter-spacing="2">
+<text x="35.0" y="63.00000000000001">PLACEHOLDER</text>
+<text x="665.0" y="63.00000000000001" text-anchor="end">700×900</text>
+<text x="35.0" y="846.0">CONTACT PORTRAIT</text>
+</g>
+</svg>

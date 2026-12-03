@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<rect width="800" height="1000" fill="#F1E3CE"/>
+<path d="M175.99999999999997 840.0 V444.0 A224.00000000000003 224.00000000000003 0 0 1 624.0 444.0 V840.0 Z" fill="#600F0B" opacity=".9"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#600F0B" font-size="26" letter-spacing="2">
+<text x="40.0" y="70.0">PLACEHOLDER</text>
+<text x="760.0" y="70.0" text-anchor="end">800×1000</text>
+<text x="40.0" y="940.0">HERO PORTRAIT</text>
+</g>
+</svg>

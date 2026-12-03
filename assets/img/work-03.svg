@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+<rect width="900" height="1200" fill="#C5D4E4"/>
+<circle cx="450.0" cy="552.0" r="252.00000000000003" fill="#600F0B" opacity=".9"/>
+<g font-family="ui-monospace, Menlo, monospace" fill="#600F0B" font-size="29" letter-spacing="2">
+<text x="45.0" y="84.00000000000001">PLACEHOLDER</text>
+<text x="855.0" y="84.00000000000001" text-anchor="end">900×1200</text>
+<text x="45.0" y="1128.0">CONTENT CREATION</text>
+</g>
+</svg>
