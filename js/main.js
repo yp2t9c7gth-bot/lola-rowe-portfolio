@@ -349,7 +349,38 @@
   });
 
   /* =========================================================
-     EXPERIENCE — the timeline draws itself
+     STRENGTHS — outline words fill with ink as you scroll
+     ========================================================= */
+  $$('.str').forEach((row, i) => {
+    const word = $('.str-word', row);
+    const fill = $('.str-fill', row);
+    gsap.fromTo(fill, { clipPath: 'inset(0% 100% 0% 0%)' }, {
+      clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+      scrollTrigger: { trigger: row, start: 'top 78%', end: 'top 28%', scrub: true }
+    });
+    gsap.fromTo(word, { xPercent: i % 2 ? 8 : -8 }, {
+      xPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: row, start: 'top bottom', end: 'top 35%', scrub: true }
+    });
+    gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 70%', toggleActions: 'play none none reverse' } })
+      .from($('.str-num', row), { autoAlpha: 0, y: 20, duration: .8, ease: 'expo.out' })
+      .from($('.str-desc', row), { autoAlpha: 0, y: 30, duration: 1.1, ease: 'expo.out' }, .15);
+  });
+  gsap.from('.str-script', {
+    autoAlpha: 0, rotate: -30, scale: .6, duration: 1.3, ease: 'back.out(1.8)',
+    scrollTrigger: { trigger: '.str-title', start: 'top 85%', toggleActions: 'play none none reverse' }
+  });
+
+  // highlighter sweep in the About copy
+  $$('.about-body .hl').forEach(el => {
+    gsap.fromTo(el, { backgroundSize: '0% 100%' }, {
+      backgroundSize: '100% 100%', duration: 1.2, ease: 'power2.inOut',
+      scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none reverse' }
+    });
+  });
+
+  /* =========================================================
+     EDUCATION — the timeline draws itself
      ========================================================= */
   gsap.fromTo('.tl-progress', { scaleY: 0 }, {
     scaleY: 1, ease: 'none',

@@ -25,11 +25,10 @@ Settings → Pages → Deploy from a branch → choose the branch and `/ (root)`
 | What | Where |
 |---|---|
 | Photos | Replace files in `assets/img/` (JPG/WebP works; update the `src` in `index.html` if the extension changes). The hero portrait is 4:5. |
-| Email & LinkedIn | `index.html`, Contact section (search `your.name@email.com` and `linkedin.com`) |
 | CV | Add `assets/docs/Lola-Rowe-CV.pdf` |
 | Projects | `index.html`, `.project` blocks: title, category, one-liner, image. Change `href="#"` to a project page later and remove `data-soon`. |
-| Experience | `index.html`, `.tl-item` blocks (bracketed placeholders) |
-| About copy | `index.html`, `.about-copy` (the draft is marked) |
+| Education | `index.html`, `.tl-item` blocks in the Education section |
+| About copy | `index.html`, `.about-copy` |
 
 ## Accessibility
 
