@@ -262,13 +262,18 @@ section { position: relative; }
 .hero-portrait {
   grid-column: 2; grid-row: 1 / span 2; align-self: center;
   position: relative; z-index: 2;
-  width: var(--pw);
+  width: var(--pw); height: calc(var(--pw) * 1.5);   /* same footprint as the original 2:3 portrait */
 }
-/* polaroid mount — off-white card, deeper bottom margin, a barely-there tilt */
+/* polaroid mount — off-white card, deeper bottom margin, a barely-there tilt.
+   Every size is set explicitly from --pw so no browser has to infer it:
+   card width .943pw → border .052pw, bottom .189pw, photo .839pw × 1.258pw (2:3) → card height 1.5pw */
 .hero-polaroid {
-  --pb: calc(var(--pw) * .055);             /* top & side border */
+  --cw: calc(var(--pw) * .943);
+  --pb: calc(var(--cw) * .055);
   position: relative;
-  padding: var(--pb) var(--pb) calc(var(--pw) * .2);
+  width: var(--cw); height: calc(var(--pw) * 1.5);
+  margin: 0 auto;
+  padding: var(--pb) var(--pb) 0;
   background: #FBF8F3;
   transform: rotate(-1.5deg);
   box-shadow:
@@ -276,8 +281,12 @@ section { position: relative; }
     0 14px 28px -8px rgba(40, 8, 6, .28),
     0 34px 60px -24px rgba(40, 8, 6, .3);
 }
-.hero-portrait-frame { width: 100%; aspect-ratio: 1000 / 1500; overflow: hidden; }   /* the photo's own proportion */
-.hero-portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-portrait-frame {
+  position: relative; overflow: hidden;
+  width: calc(var(--cw) * .89); height: calc(var(--cw) * 1.335);   /* the photo's own 2:3 proportion */
+  -webkit-mask-image: linear-gradient(#000, #000);   /* makes Safari clip the photo to the frame during the reveal */
+}
+.hero-portrait-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 
 
 .hero-badge {
@@ -315,7 +324,7 @@ section { position: relative; }
   .hero {
     --top: calc(4.4rem + 2.2rem + 1.4rem);
     --name: min(31vw, 17svh);
-    --pw: min(50vw, 27svh);
+    --pw: min(52vw, 29svh);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     row-gap: 1.6rem;
@@ -328,6 +337,13 @@ section { position: relative; }
   .hero-badge { width: 78px; left: -34%; top: 6%; }
   .hero-sub { grid-row: 3; }
   .hero-sub-script { font-size: 2.6rem; }
+}
+/* older browsers without the svh unit: same sizes from vh, so the portrait can never balloon */
+@supports not (height: 1svh) {
+  .hero { --name: min(22vw, 32vh); --pw: min(28vw, 41vh); }
+  @media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+    .hero { --name: min(31vw, 17vh); --pw: min(52vw, 29vh); }
+  }
 }
 
 /* =========================================================
