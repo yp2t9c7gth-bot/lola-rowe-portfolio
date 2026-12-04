@@ -143,6 +143,7 @@
   gsap.set([...lolaChars, ...roweChars], { yPercent: 118, rotate: 6 });
   gsap.set('.hero-portrait-frame', { clipPath: 'inset(100% 0% 0% 0%)' });
   gsap.set('.hero-portrait-frame img', { scale: 1.35 });
+  gsap.set('.hero-polaroid', { y: 40, rotate: -5, autoAlpha: 0 });
   gsap.set(['.hero-masthead', '.hero-sub'], { autoAlpha: 0, y: 20 });
   gsap.set('.hero-badge', { scale: 0, rotate: -90 });
   gsap.set('.nav', { autoAlpha: 0 });
@@ -162,7 +163,8 @@
     })
     .to(loader, { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '+=.1')
     .to(lolaChars, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .07 }, '-=.45')
-    .to('.hero-portrait-frame', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, '<.1')
+    .to('.hero-polaroid', { y: 0, rotate: -1.5, autoAlpha: 1, duration: 1.2 }, '<')
+    .to('.hero-portrait-frame', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, '<.15')
     .to('.hero-portrait-frame img', { scale: 1, duration: 1.8 }, '<')
     .to(roweChars, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .07 }, '<.35')
     .to('.hero-badge', { scale: 1, rotate: 0, duration: 1.2, ease: 'back.out(1.6)' }, '<.4')
@@ -176,8 +178,7 @@
   heroTl
     .to('.line--lola', { xPercent: -6, ease: 'none' }, 0)
     .to('.line--rowe', { xPercent: 5, ease: 'none' }, 0)
-    .to('.hero-portrait', { yPercent: 8, ease: 'none' }, 0)
-    .to('.hero-portrait-frame img', { scale: 1.12, ease: 'none' }, 0);
+    .to('.hero-portrait', { yPercent: 8, ease: 'none' }, 0);
 
   /* =========================================================
      MARQUEES — continuous, react to scroll speed & direction
