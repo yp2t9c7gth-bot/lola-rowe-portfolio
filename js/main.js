@@ -265,6 +265,18 @@
     }
   });
 
+  // Cuffley Motor Company: the photography print wipes open and the account figures count up
+  if ($('.case--cmc')) {
+    const counts = $$('.case--cmc [data-count]');
+    const cmcTl = gsap.timeline({ scrollTrigger: { trigger: '.case--cmc', containerAnimation: hScroll, start: 'left 85%', toggleActions: 'play none none reverse' } })
+      .fromTo('.shot-frame', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, .15)
+      .fromTo('.shot-frame img', { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, .15);
+    counts.forEach(el => {
+      const n = { v: 0 }, end = +el.dataset.count;
+      cmcTl.fromTo(n, { v: 0 }, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(n.v)) }, .5);
+    });
+  }
+
   // behind the build: lines settle in as the note slides into view
   gsap.timeline({ scrollTrigger: { trigger: '.build', containerAnimation: hScroll, start: 'left 80%', toggleActions: 'play none none reverse' } })
     .fromTo('.build > *:not(.build-steps)', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: .08 })
